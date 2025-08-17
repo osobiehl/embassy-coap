@@ -1,0 +1,1 @@
+This is a working USB NCM driver that converts an stm32u5 eval board into a network driver that allows you to send out IP packets over a serial connection. Useful for capturing packet traffic using wireshark and interacting with devices that send ip packets over serial (UART) connections
