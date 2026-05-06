@@ -33,17 +33,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "async-trait"
-version = "0.1.86"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "644dd749086bf3771a2fbc5f256fdb982d53f011c7d5d560304eafeecebce79d"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.97",
-]
-
-[[package]]
 name = "autocfg"
 version = "1.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -120,31 +109,6 @@ name = "cfg-if"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "baf1de4339761588bc0619e3cbc0120ee582ebb74b53b4efbf79117bd2da40fd"
-
-[[package]]
-name = "coap-lite"
-version = "0.13.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c03a13714f9ac01bf29ca4c969bdd1ef007174dfd06f703531add1cce2e8368c"
-dependencies = [
- "coap-message 0.2.3",
- "coap-message 0.3.6",
-]
-
-[[package]]
-name = "coap-message"
-version = "0.2.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7cc888e15f6be910b58fda4f056f673f58fb9348ea45da014283a14e6d2b58ec"
-
-[[package]]
-name = "coap-message"
-version = "0.3.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "185d26bfc9862ae17a065d361725e2301072125cb7200836d4b795285fded1f7"
-dependencies = [
- "num-traits",
-]
 
 [[package]]
 name = "const-default"
@@ -280,11 +244,12 @@ dependencies = [
 [[package]]
 name = "embassy-embedded-hal"
 version = "0.3.0"
+source = "git+https://github.com/osobiehl/embassy#6a4700b6b712659002f2fab1bd20c0731a8b5217"
 dependencies = [
  "defmt",
- "embassy-futures",
+ "embassy-futures 0.1.1 (git+https://github.com/osobiehl/embassy)",
  "embassy-hal-internal",
- "embassy-sync",
+ "embassy-sync 0.6.2 (git+https://github.com/osobiehl/embassy)",
  "embassy-time",
  "embedded-hal 0.2.7",
  "embedded-hal 1.0.0",
@@ -297,6 +262,7 @@ dependencies = [
 [[package]]
 name = "embassy-executor"
 version = "0.7.0"
+source = "git+https://github.com/osobiehl/embassy#6a4700b6b712659002f2fab1bd20c0731a8b5217"
 dependencies = [
  "cortex-m",
  "critical-section",
@@ -308,6 +274,7 @@ dependencies = [
 [[package]]
 name = "embassy-executor-macros"
 version = "0.6.2"
+source = "git+https://github.com/osobiehl/embassy#6a4700b6b712659002f2fab1bd20c0731a8b5217"
 dependencies = [
  "darling",
  "proc-macro2",
@@ -318,10 +285,17 @@ dependencies = [
 [[package]]
 name = "embassy-futures"
 version = "0.1.1"
+source = "git+https://github.com/osobiehl/embassy?rev=2679bff#2679bff2d7bd1ec3ecb3c74911ac326d37f3e9ce"
+
+[[package]]
+name = "embassy-futures"
+version = "0.1.1"
+source = "git+https://github.com/osobiehl/embassy#6a4700b6b712659002f2fab1bd20c0731a8b5217"
 
 [[package]]
 name = "embassy-hal-internal"
 version = "0.2.0"
+source = "git+https://github.com/osobiehl/embassy#6a4700b6b712659002f2fab1bd20c0731a8b5217"
 dependencies = [
  "cortex-m",
  "critical-section",
@@ -332,11 +306,12 @@ dependencies = [
 [[package]]
 name = "embassy-net"
 version = "0.6.0"
+source = "git+https://github.com/osobiehl/embassy#6a4700b6b712659002f2fab1bd20c0731a8b5217"
 dependencies = [
  "defmt",
  "document-features",
  "embassy-net-driver",
- "embassy-sync",
+ "embassy-sync 0.6.2 (git+https://github.com/osobiehl/embassy)",
  "embassy-time",
  "embedded-io-async",
  "embedded-nal-async",
@@ -348,6 +323,7 @@ dependencies = [
 [[package]]
 name = "embassy-net-driver"
 version = "0.2.0"
+source = "git+https://github.com/osobiehl/embassy#6a4700b6b712659002f2fab1bd20c0731a8b5217"
 dependencies = [
  "defmt",
 ]
@@ -355,15 +331,17 @@ dependencies = [
 [[package]]
 name = "embassy-net-driver-channel"
 version = "0.3.0"
+source = "git+https://github.com/osobiehl/embassy#6a4700b6b712659002f2fab1bd20c0731a8b5217"
 dependencies = [
- "embassy-futures",
+ "embassy-futures 0.1.1 (git+https://github.com/osobiehl/embassy)",
  "embassy-net-driver",
- "embassy-sync",
+ "embassy-sync 0.6.2 (git+https://github.com/osobiehl/embassy)",
 ]
 
 [[package]]
 name = "embassy-stm32"
 version = "0.2.0"
+source = "git+https://github.com/osobiehl/embassy#6a4700b6b712659002f2fab1bd20c0731a8b5217"
 dependencies = [
  "aligned",
  "bit_field",
@@ -376,10 +354,10 @@ dependencies = [
  "defmt",
  "document-features",
  "embassy-embedded-hal",
- "embassy-futures",
+ "embassy-futures 0.1.1 (git+https://github.com/osobiehl/embassy)",
  "embassy-hal-internal",
  "embassy-net-driver",
- "embassy-sync",
+ "embassy-sync 0.6.2 (git+https://github.com/osobiehl/embassy)",
  "embassy-time",
  "embassy-time-driver",
  "embassy-time-queue-utils",
@@ -410,6 +388,20 @@ dependencies = [
 [[package]]
 name = "embassy-sync"
 version = "0.6.2"
+source = "git+https://github.com/osobiehl/embassy?rev=2679bff#2679bff2d7bd1ec3ecb3c74911ac326d37f3e9ce"
+dependencies = [
+ "cfg-if",
+ "critical-section",
+ "embedded-io-async",
+ "futures-sink",
+ "futures-util",
+ "heapless",
+]
+
+[[package]]
+name = "embassy-sync"
+version = "0.6.2"
+source = "git+https://github.com/osobiehl/embassy#6a4700b6b712659002f2fab1bd20c0731a8b5217"
 dependencies = [
  "cfg-if",
  "critical-section",
@@ -423,6 +415,7 @@ dependencies = [
 [[package]]
 name = "embassy-time"
 version = "0.4.0"
+source = "git+https://github.com/osobiehl/embassy#6a4700b6b712659002f2fab1bd20c0731a8b5217"
 dependencies = [
  "cfg-if",
  "critical-section",
@@ -438,6 +431,7 @@ dependencies = [
 [[package]]
 name = "embassy-time-driver"
 version = "0.2.0"
+source = "git+https://github.com/osobiehl/embassy#6a4700b6b712659002f2fab1bd20c0731a8b5217"
 dependencies = [
  "document-features",
 ]
@@ -445,6 +439,7 @@ dependencies = [
 [[package]]
 name = "embassy-time-queue-utils"
 version = "0.1.0"
+source = "git+https://github.com/osobiehl/embassy#6a4700b6b712659002f2fab1bd20c0731a8b5217"
 dependencies = [
  "embassy-executor",
  "heapless",
@@ -453,11 +448,12 @@ dependencies = [
 [[package]]
 name = "embassy-usb"
 version = "0.4.0"
+source = "git+https://github.com/osobiehl/embassy#6a4700b6b712659002f2fab1bd20c0731a8b5217"
 dependencies = [
  "defmt",
- "embassy-futures",
+ "embassy-futures 0.1.1 (git+https://github.com/osobiehl/embassy)",
  "embassy-net-driver-channel",
- "embassy-sync",
+ "embassy-sync 0.6.2 (git+https://github.com/osobiehl/embassy)",
  "embassy-usb-driver",
  "heapless",
  "ssmarshal",
@@ -467,6 +463,7 @@ dependencies = [
 [[package]]
 name = "embassy-usb-driver"
 version = "0.1.0"
+source = "git+https://github.com/osobiehl/embassy#6a4700b6b712659002f2fab1bd20c0731a8b5217"
 dependencies = [
  "defmt",
 ]
@@ -474,10 +471,11 @@ dependencies = [
 [[package]]
 name = "embassy-usb-synopsys-otg"
 version = "0.2.0"
+source = "git+https://github.com/osobiehl/embassy#6a4700b6b712659002f2fab1bd20c0731a8b5217"
 dependencies = [
  "critical-section",
  "defmt",
- "embassy-sync",
+ "embassy-sync 0.6.2 (git+https://github.com/osobiehl/embassy)",
  "embassy-usb-driver",
 ]
 
@@ -697,18 +695,16 @@ dependencies = [
 name = "ibus-in-rust"
 version = "0.1.0"
 dependencies = [
- "async-trait",
- "coap-lite",
  "cortex-m",
  "cortex-m-rt",
  "defmt",
  "defmt-rtt",
  "embassy-executor",
- "embassy-futures",
+ "embassy-futures 0.1.1 (git+https://github.com/osobiehl/embassy?rev=2679bff)",
  "embassy-net",
  "embassy-net-driver-channel",
  "embassy-stm32",
- "embassy-sync",
+ "embassy-sync 0.6.2 (git+https://github.com/osobiehl/embassy?rev=2679bff)",
  "embassy-time",
  "embassy-usb",
  "embassy-usb-driver",

@@ -26,6 +26,13 @@ impl Ipv4PacketParser {
     /// Pushes a byte into the parser. If the byte completes a packet, the packet is sent to the
     /// channel sender. If a packet is invalid, false is returned, otherwise true is returned.
     pub fn push_byte(&mut self, byte: u8) -> bool {
+        if self.buffer.len() >= Self::MAX_PACKET_SIZE + Self::CRC_SIZE {
+            warn!("buffer exceeded max size, discarding");
+            self.buffer.clear();
+            self.expected_len = None;
+            self.expected_header_len = 0;
+            return false;
+        }
         self.buffer.push(byte);
 
         if self.buffer.len() >= 20 {
